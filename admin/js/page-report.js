@@ -73,11 +73,24 @@
       : '<span class="muted small">No tags yet</span>';
     $('tag-add').innerHTML = canManage ? RP.TAGS.filter((t) => !report.tags.includes(t)).map((t) => `<button type="button" data-add="${UI.esc(t)}">+ ${UI.esc(t)}</button>`).join('') : '';
 
-    const thread = (items, empty) => items.length
-      ? [...items].reverse().map((c) => `<li class="msg">${UI.esc(c.text)}<div class="msg-meta"><span>${UI.esc(c.author)}</span><time datetime="${UI.esc(c.at)}">${UI.fmtDateTime(c.at)}</time></div></li>`).join('')
-      : `<li class="thread-empty">${empty}</li>`;
-    $('comment-list').innerHTML = thread(report.comments, 'No comments sent to the resident yet.');
-    $('note-list').innerHTML = thread(report.notes, 'No internal notes yet.');
+    const roleBadge = (c) => {
+  const role = String(c.role || c.authorRole || (c.isAdmin ? 'admin' : '')).toLowerCase();
+  if (role === 'admin') return '<span class="actor-badge actor-admin">Admin</span>';
+  if (role === 'resident') return '<span class="actor-badge actor-resident">Resident</span>';
+  if (role === 'system') return '<span class="actor-badge actor-system">System</span>';
+  // Fallback: match against the resident's name on the report if the API doesn't send a role field
+  const isRes = c.author && report.residentName && c.author.trim().toLowerCase() === report.residentName.trim().toLowerCase();
+  return isRes
+    ? '<span class="actor-badge actor-resident">Resident</span>'
+    : '<span class="actor-badge actor-admin">Admin</span>';
+};
+
+const thread = (items, empty, showRole = false) => items.length
+  ? [...items].reverse().map((c) => `<li class="msg">${UI.esc(c.text)}<div class="msg-meta"><span>${UI.esc(c.author)}${showRole ? roleBadge(c) : ''}</span><time datetime="${UI.esc(c.at)}">${UI.fmtDateTime(c.at)}</time></div></li>`).join('')
+  : `<li class="thread-empty">${empty}</li>`;
+$('comment-list').innerHTML = thread(report.comments, 'No comments sent to the resident yet.', true);
+$('note-list').innerHTML = thread(report.notes, 'No internal notes yet.', false);
+    
 
     // Disable controls for view-only admins
     $('readonly-note').hidden = canManage;
