@@ -104,95 +104,99 @@
 
             <div id="r-tracker" style="margin:1rem 0"></div>
 
-            <p id="r-desc" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:1rem"></p>
-
+            <div style="margin: 1rem 0 1.15rem;">
+              <p style="color: var(--mint); margin: 0 0 0.35rem;">Description</p>
+              <p id="r-desc" style="white-space: pre-wrap; overflow-wrap: anywhere; margin: 0;"></p>
+            </div>
             <dl class="kv" id="r-summary" style="grid-template-columns:140px 1fr"></dl>
           </section>
 
-          <div class="grid grid-2">
-            <section class="card">
-              <h2 id="manage-h">Manage report</h2>
-              <p class="small muted" id="readonly-note" hidden>You have view-only access to reports.</p>
-
-              <div class="field">
-                <label for="status-select">Status</label>
-                <div class="row" style="gap:.5rem">
-                  <select id="status-select"></select>
-                  <button type="button" class="btn btn-primary btn-sm" id="status-btn">Update</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="status-msg">Optional message to resident</label>
-                <input type="text" id="status-msg" placeholder="Shown on resident's tracking view">
-              </div>
-
-              <div class="field">
-                <label for="priority-select">Priority</label>
-                <div class="row" style="gap:.5rem">
-                  <select id="priority-select"></select>
-                  <button type="button" class="btn btn-sm" id="priority-btn">Set priority</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <label>Tags</label>
-                <div id="tag-list" class="row" style="gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem"></div>
-                <div id="tag-add" class="row" style="gap:.4rem;flex-wrap:wrap"></div>
-              </div>
-
-              <div class="actions" style="margin-top:1rem">
-                <button type="button" class="btn btn-warn btn-sm" id="open-info">Request info</button>
-                <button type="button" class="btn btn-primary btn-sm" id="open-resolve">Resolve</button>
-                <button type="button" class="btn btn-danger btn-sm" id="open-reject">Reject</button>
-              </div>
-            </section>
-
+          <div class="grid grid-2" style="align-items:start">
+            <!-- Left column: History -->
             <section class="card">
               <h2>History</h2>
               <div id="r-history"></div>
             </section>
-          </div>
 
-          <div class="grid grid-2">
-            <section class="card">
-              <h2>Resident comments</h2>
-              <ul id="comment-list" class="thread" style="list-style:none;padding:0;margin:0 0 1rem"></ul>
+            <!-- Right column: Manage report, Resident comments, Internal notes stacked -->
+            <div class="stack">
+              <section class="card">
+                <h2 id="manage-h">Manage report</h2>
+                <p class="small muted" id="readonly-note" hidden>You have view-only access to reports.</p>
 
-              <div class="quick-replies row" style="gap:.4rem;flex-wrap:wrap;margin-bottom:.75rem">
-                <button type="button" class="btn btn-sm" data-text="Our maintenance team has been assigned to look into this.">Maintenance assigned</button>
-                <button type="button" class="btn btn-sm" data-text="We are currently inspecting the reported area.">Inspecting area</button>
-              </div>
-
-              <form id="comment-form" novalidate>
                 <div class="field">
-                  <label for="comment-text">Send comment to resident</label>
-                  <textarea id="comment-text" rows="3" maxlength="500"></textarea>
-                  <div class="row between">
-                    <span class="error-text" id="comment-text-error"></span>
-                    <span class="char-count" id="comment-text-count"></span>
+                  <label for="status-select">Status</label>
+                  <div class="row" style="gap:.5rem">
+                    <select id="status-select"></select>
+                    <button type="button" class="btn btn-primary btn-sm" id="status-btn">Update</button>
                   </div>
                 </div>
-                <button type="submit" class="btn btn-primary btn-sm">Send comment</button>
-              </form>
-            </section>
 
-            <section class="card">
-              <h2>Internal notes</h2>
-              <ul id="note-list" class="thread" style="list-style:none;padding:0;margin:0 0 1rem"></ul>
-
-              <form id="note-form" novalidate>
                 <div class="field">
-                  <label for="note-text">Add internal note</label>
-                  <textarea id="note-text" rows="3" maxlength="500"></textarea>
-                  <div class="row between">
-                    <span class="error-text" id="note-text-error"></span>
-                    <span class="char-count" id="note-text-count"></span>
+                  <label for="status-msg">Optional message to resident</label>
+                  <input type="text" id="status-msg" placeholder="Shown on resident's tracking view">
+                </div>
+
+                <div class="field">
+                  <label for="priority-select">Priority</label>
+                  <div class="row" style="gap:.5rem">
+                    <select id="priority-select"></select>
+                    <button type="button" class="btn btn-sm" id="priority-btn">Set priority</button>
                   </div>
                 </div>
-                <button type="submit" class="btn btn-sm">Save note</button>
-              </form>
-            </section>
+
+                <div class="field">
+                  <label>Tags</label>
+                  <div id="tag-list" class="row" style="gap:.4rem;flex-wrap:wrap;margin-bottom:.5rem"></div>
+                  <div id="tag-add" class="row" style="gap:.4rem;flex-wrap:wrap"></div>
+                </div>
+
+                <div class="actions" style="margin-top:1rem">
+                  <button type="button" class="btn btn-warn btn-sm" id="open-info">Request info</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="open-resolve">Resolve</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="open-reject">Reject</button>
+                </div>
+              </section>
+
+              <section class="card">
+                <h2>Resident comments</h2>
+                <ul id="comment-list" class="thread" style="list-style:none;padding:0;margin:0 0 1rem"></ul>
+
+                <div class="quick-replies row" style="gap:.4rem;flex-wrap:wrap;margin-bottom:.75rem">
+                  <button type="button" class="btn btn-sm" data-text="Our maintenance team has been assigned to look into this.">Maintenance assigned</button>
+                  <button type="button" class="btn btn-sm" data-text="We are currently inspecting the reported area.">Inspecting area</button>
+                </div>
+
+                <form id="comment-form" novalidate>
+                  <div class="field">
+                    <label for="comment-text">Send comment to resident</label>
+                    <textarea id="comment-text" rows="3" maxlength="500"></textarea>
+                    <div class="row between">
+                      <span class="error-text" id="comment-text-error"></span>
+                      <span class="char-count" id="comment-text-count"></span>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">Send comment</button>
+                </form>
+              </section>
+
+              <section class="card">
+                <h2>Internal notes</h2>
+                <ul id="note-list" class="thread" style="list-style:none;padding:0;margin:0 0 1rem"></ul>
+
+                <form id="note-form" novalidate>
+                  <div class="field">
+                    <label for="note-text">Add internal note</label>
+                    <textarea id="note-text" rows="3" maxlength="500"></textarea>
+                    <div class="row between">
+                      <span class="error-text" id="note-text-error"></span>
+                      <span class="char-count" id="note-text-count"></span>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-sm">Save note</button>
+                </form>
+              </section>
+            </div>
           </div>
         </div>
       </main>

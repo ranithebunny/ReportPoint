@@ -1161,6 +1161,13 @@ main.index-main {
 }
 
 /* ---------- REPORT PAGE ---------- */
+#attention,
+#recent {
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 0.45rem;
+}
+
 .review-modal {
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
