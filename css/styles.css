@@ -1642,6 +1642,7 @@ main.report-page {
 }
 
 /* ---------- RESIDENT RESPONSIVE (INDEX & REPORT) ---------- */
+
 @media (max-width: 900px) {
   .concern-grid {
     grid-template-columns: repeat(2, 1fr);
