@@ -94,6 +94,7 @@ try {
             rc.body AS text,
             rc.created_at AS at,
             rc.kind,
+            rc.author_type AS \"actorType\",
             CASE
                 WHEN rc.author_type = 'admin' THEN COALESCE(a.full_name, 'Administrator')
                 ELSE COALESCE(res.full_name, 'Resident')
@@ -121,7 +122,7 @@ try {
     $noteStmt->execute([$reportId]);
     $notes = $noteStmt->fetchAll();
 
-    // Activity history
+    // Activity history (excluding comment events)
     $histStmt = $pdo->prepare("
         SELECT
             h.event_type AS type,
@@ -142,6 +143,7 @@ try {
         LEFT JOIN admins a ON a.admin_id = h.admin_id
         LEFT JOIN residents res ON res.resident_id = h.resident_id
         WHERE h.report_id = ?
+          AND h.event_type NOT IN ('comment_added', 'resident_response', 'note_added')
         ORDER BY h.created_at ASC, h.history_id ASC
     ");
     $histStmt->execute([$reportId]);

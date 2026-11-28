@@ -158,12 +158,8 @@ try {
         ")->execute([$reportId, $adminId, $text]);
 
         $pdo->prepare('UPDATE reports SET updated_at = NOW() WHERE report_id = ?')->execute([$reportId]);
-        $pdo->prepare('
-            INSERT INTO report_history (report_id, event_type, actor_type, admin_id, message, is_resident_visible)
-            VALUES (?, \'comment_added\', \'admin\', ?, ?, TRUE)
-        ')->execute([$reportId, $adminId, $text]);
 
-    } elseif ($action === 'add_note') {
+   } elseif ($action === 'add_note') {
         $text = trim((string)($data['text'] ?? ''));
         if ($text === '') {
             throw new RuntimeException('Note cannot be empty.');
@@ -175,10 +171,6 @@ try {
         ')->execute([$reportId, $adminId, $text]);
 
         $pdo->prepare('UPDATE reports SET updated_at = NOW() WHERE report_id = ?')->execute([$reportId]);
-        $pdo->prepare('
-            INSERT INTO report_history (report_id, event_type, actor_type, admin_id, message, is_resident_visible)
-            VALUES (?, \'note_added\', \'admin\', ?, ?, FALSE)
-        ')->execute([$reportId, $adminId, $text]);
 
     } elseif ($action === 'request_info') {
         $infoNeeded = trim((string)($data['infoNeeded'] ?? ''));

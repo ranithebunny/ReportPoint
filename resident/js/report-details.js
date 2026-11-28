@@ -53,7 +53,7 @@
     return '';
   }
 
-function fmtDate(isoOrStr) {
+  function fmtDate(isoOrStr) {
     if (!isoOrStr) return '—';
     let normalized = String(isoOrStr).trim();
     if (!normalized.includes('T')) {
@@ -293,7 +293,10 @@ function fmtDate(isoOrStr) {
 
     $('report-description').textContent = description;
 
-    const updates = Array.isArray(report.updates) ? report.updates : [];
+    const rawUpdates = Array.isArray(report.updates) ? report.updates : [];
+    const updates = rawUpdates.filter(
+      (u) => !['comment_added', 'resident_response'].includes(String(u.type || '').toLowerCase())
+    );
     const fallbackRejectionNote =
       !updates.length && /reject/i.test(status) && (rejectionReason || rejectionExplanation)
         ? [{
@@ -341,7 +344,7 @@ function fmtDate(isoOrStr) {
           <li class="msg">
             <div>${esc(m.text || m.message || m.body || '')}</div>
             <div class="msg-meta">
-              <span>${esc(m.author || m.sender || 'Resident')}</span>
+              <span>${esc(m.author || m.sender || 'Resident')} ${actorBadge(m.actorType || m.actor_type || m.authorType)}</span>
               <time>${esc(fmtDate(m.at || m.createdAt || m.created_at))}</time>
             </div>
           </li>
@@ -424,7 +427,7 @@ function fmtDate(isoOrStr) {
         li.innerHTML = `
           <div>${esc(message)}</div>
           <div class="msg-meta">
-            <span>You</span>
+            <span>You ${actorBadge('resident')}</span>
             <time>${esc(fmtDate(new Date().toISOString()))}</time>
           </div>
         `;
